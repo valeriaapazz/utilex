@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utilex - Tienda Escolar | Simulador de Compra</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f1f1;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            background: #0051ff;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .producto {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px #ccc;
+        }
+
+        .producto h3 {
+            margin-top: 0;
+        }
+
+        button {
+            background: #0051ff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #003fcc;
+        }
+
+        .cantidad-input {
+            width: 50px;
+            padding: 5px;
+            margin-left: 10px;
+        }
+
+        #carrito {
+            background: white;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px #ccc;
+        }
+
+        /* Diseño responsive */
+        @media(max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .producto {
+                padding: 12px;
+            }
+
+            button {
+                width: 100%;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛒 Utilex - Simulador de E-Commerce</h1>
+    <p>Compra tus útiles escolares de manera interactiva</p>
+</header>
+
+<h2>Catálogo de productos</h2>
+
+<!-- PRODUCTOS -->
+<div class="producto">
+    <h3>Cuaderno A4</h3>
+    <p>Precio: S/ 12.50</p>
+    <label>Cantidad: </label>
+    <input type="number" id="cantidad1" class="cantidad-input" value="1" min="1">
+    <button onclick="comprar('Cuaderno A4', 12.50, 'cantidad1')">Comprar</button>
+</div>
+
+<div class="producto">
+    <h3>Lapicero Azul</h3>
+    <p>Precio: S/ 2.00</p>
+    <label>Cantidad: </label>
+    <input type="number" id="cantidad2" class="cantidad-input" value="1" min="1">
+    <button onclick="comprar('Lapicero Azul', 2.00, 'cantidad2')">Comprar</button>
+</div>
+
+<div class="producto">
+    <h3>Mochila Escolar</h3>
+    <p>Precio: S/ 75.00</p>
+    <label>Cantidad: </label>
+    <input type="number" id="cantidad3" class="cantidad-input" value="1" min="1">
+    <button onclick="comprar('Mochila Escolar', 75.00, 'cantidad3')">Comprar</button>
+</div>
+
+<div class="producto">
+    <h3>Caja de Colores</h3>
+    <p>Precio: S/ 18.90</p>
+    <label>Cantidad: </label>
+    <input type="number" id="cantidad4" class="cantidad-input" value="1" min="1">
+    <button onclick="comprar('Caja de Colores', 18.90, 'cantidad4')">Comprar</button>
+</div>
+
+<!-- CARRITO -->
+<div id="carrito">
+    <h2>🛍 Detalle de Compra</h2>
+    <p id="detalle">Aún no has realizado ninguna compra.</p>
+</div>
+
+<script>
+function comprar(nombre, precio, cantidadID) {
+    let cantidad = parseInt(document.getElementById(cantidadID).value);
+
+    if (cantidad < 1) {
+        alert("La cantidad debe ser al menos 1");
+        return;
+    }
+
+    let total = precio * cantidad;
+
+    document.getElementById("detalle").innerHTML =
+        `<strong>Producto:</strong> ${nombre}<br>
+         <strong>Precio unitario:</strong> S/ ${precio}<br>
+         <strong>Cantidad:</strong> ${cantidad}<br>
+         <strong>Total:</strong> S/ ${total.toFixed(2)}<br><br>
+         ¡Gracias por comprar en Utilex! 😊`;
+}
+</script>
+
+</body>
+</html>
